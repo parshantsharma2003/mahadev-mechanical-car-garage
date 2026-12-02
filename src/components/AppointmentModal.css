@@ -250,6 +250,8 @@
 .success-row {
   display: flex;
   justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   font-size: 0.875rem;
 }
 
@@ -263,8 +265,15 @@
 
 .success-actions {
   display: flex;
+  flex-direction: column;
   gap: 0.75rem;
   width: 100%;
+}
+
+@media (min-width: 480px) {
+  .success-actions {
+    flex-direction: row;
+  }
 }
 
 .success-wa-btn {

@@ -20,8 +20,8 @@
   top: 15%;
   left: 50%;
   transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
+  width: min(600px, 100vw);
+  height: min(600px, 100vw);
   background: radial-gradient(circle, rgba(220, 38, 38, 0.18) 0%, rgba(15, 23, 42, 0) 70%);
   pointer-events: none;
   filter: blur(60px);
@@ -35,10 +35,16 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
-  padding: 2.25rem 1.75rem;
+  padding: 1.75rem 1.25rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(220, 38, 38, 0.2);
   position: relative;
   z-index: 10;
+}
+
+@media (min-width: 480px) {
+  .admin-login-card {
+    padding: 2.25rem 1.75rem;
+  }
 }
 
 @media (min-width: 640px) {

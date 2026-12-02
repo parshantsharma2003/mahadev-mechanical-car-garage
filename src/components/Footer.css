@@ -1,9 +1,13 @@
 .site-footer {
   background-color: #0F172A;
   color: #CBD5E1;
-  padding-top: 2.75rem;
-  padding-bottom: 5.5rem; /* Ensures sticky bottom contact bar does not overlap footer on mobile */
+  padding-top: 2.5rem;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); /* Ensures sticky bottom contact bar does not overlap footer on mobile/tablet */
   border-top: 1px solid #1E293B;
+}
+
+.footer-col {
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {

@@ -107,8 +107,7 @@ export default function AuditTab({ isOwner }) {
 
           <input
             type="text"
-            className="filter-search-input"
-            style={{ width: '220px' }}
+            className="filter-search-input audit-action-filter-input"
             placeholder="Action (e.g. APPOINTMENT_STATUS_UPDATED)..."
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}

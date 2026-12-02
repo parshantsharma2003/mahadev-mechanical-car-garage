@@ -57,7 +57,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
   margin-bottom: 1.75rem;
 }
 
@@ -499,8 +500,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.125rem;
   margin-top: 1rem;
+  max-width: 100%;
+}
+
+@media (min-width: 480px) {
+  .services-dots-row {
+    gap: 0.35rem;
+  }
 }
 
 .services-dot {

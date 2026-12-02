@@ -6,10 +6,16 @@
 }
 
 .contact-hero-section {
-  padding: 3.5rem 0;
+  padding: 2.25rem 0;
   background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   border-bottom: 1px solid #E2E8F0;
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .contact-hero-section {
+    padding: 3.5rem 0;
+  }
 }
 
 .contact-hero-content {
@@ -19,17 +25,11 @@
 
 .contact-hero-title {
   font-family: var(--font-heading);
-  font-size: 2.25rem;
+  font-size: clamp(1.65rem, 5vw, 2.75rem);
   font-weight: 800;
   color: #0F172A;
   line-height: 1.25;
   margin-bottom: 0.75rem;
-}
-
-@media (min-width: 768px) {
-  .contact-hero-title {
-    font-size: 2.75rem;
-  }
 }
 
 .contact-hero-sub {
@@ -40,13 +40,19 @@
 
 /* Main Grid */
 .contact-main-grid-section {
-  padding: 4.5rem 0;
+  padding: 2.75rem 0;
+}
+
+@media (min-width: 768px) {
+  .contact-main-grid-section {
+    padding: 4.5rem 0;
+  }
 }
 
 .contact-grid-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 @media (min-width: 992px) {
@@ -59,18 +65,28 @@
 .contact-info-cards-col {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
 .contact-card {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: var(--radius-xl);
-  padding: 1.75rem;
+  padding: 1.25rem;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 0.9rem;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 480px) {
+  .contact-card {
+    flex-direction: row;
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
 }
 
 .card-icon-bubble {
@@ -180,6 +196,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   font-size: 0.9rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px dashed #E2E8F0;
@@ -249,21 +267,40 @@
 
 .map-heading {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #0F172A;
-  padding: 1.5rem 1.75rem 1rem;
+  padding: 1.15rem 1.25rem 0.85rem;
   margin: 0;
+}
+
+@media (min-width: 640px) {
+  .map-heading {
+    font-size: 1.25rem;
+    padding: 1.5rem 1.75rem 1rem;
+  }
 }
 
 .map-iframe-container {
   width: 100%;
-  height: 420px;
+  height: 300px;
   background: #E2E8F0;
 }
 
+@media (min-width: 640px) {
+  .map-iframe-container {
+    height: 420px;
+  }
+}
+
+.map-iframe-container iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .map-footer-bar {
-  padding: 1.25rem 1.75rem;
+  padding: 1.1rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -275,6 +312,7 @@
 
 @media (min-width: 640px) {
   .map-footer-bar {
+    padding: 1.25rem 1.75rem;
     flex-direction: row;
     align-items: center;
   }

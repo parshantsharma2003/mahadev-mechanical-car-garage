@@ -152,12 +152,18 @@
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: 1.35rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .desktop-nav {
     display: flex;
+  }
+}
+
+@media (min-width: 1200px) {
+  .desktop-nav {
+    gap: 2rem;
   }
 }
 
@@ -262,7 +268,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .mobile-toggle-btn {
     display: none;
   }
@@ -334,10 +340,12 @@
 
 .drawer-body {
   padding: 1.25rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   overflow-y: auto;
+  flex: 1;
 }
 
 .drawer-links {

@@ -22,7 +22,7 @@
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(226, 232, 240, 0.9);
-  padding: 1.125rem 0.5rem;
+  padding: 1rem 0.75rem;
 }
 
 @media (min-width: 640px) {
@@ -32,16 +32,17 @@
   }
 }
 
-/* Mobile-First: 4 columns side-by-side matching the screenshot */
+/* Mobile-First: 2x2 balanced grid below 640px prevents 320px-480px horizontal overflow; 4 columns at 640px+ */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.5rem;
   align-items: start;
 }
 
 @media (min-width: 640px) {
   .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
   }
 }
@@ -52,8 +53,9 @@
   align-items: center;
   text-align: center;
   gap: 0.35rem;
-  padding: 0 0.2rem;
+  padding: 0 0.25rem;
   position: relative;
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -93,6 +95,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .stat-value {
@@ -101,28 +105,34 @@
   font-weight: 800;
   color: #111827;
   line-height: 1.15;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 480px) {
   .stat-value {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 }
 
 @media (min-width: 768px) {
+  .stat-value {
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
   .stat-value {
     font-size: 1.5rem;
   }
 }
 
 .stat-label {
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: #1F2937;
   line-height: 1.25;
   margin-top: 0.15rem;
-  max-width: 90px;
 }
 
 @media (min-width: 480px) {
